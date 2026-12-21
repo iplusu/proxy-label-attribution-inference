@@ -1,0 +1,63 @@
+# Proxy-label attribution inference: sealed simulation, proof note, and HCC prototype
+
+Reproducibility artifact for an NSF proposal on inference for feature attributions when training labels come from LLMs, labeling functions, or rule-based extractors and a small verified (gold) subset is available. It contains three parts, each of which runs on a CPU. No new human-participant data were collected; the wiring check uses the pre-existing SST-2 benchmark.
+
+| Directory | Contents |
+|---|---|
+| `sealed_eval/` | Prespecified simulation (fixed partition, two known-truth families A and B), its preregistration, the disclosed development runs, the seal (manifest, commit–reveal seed), and the single evaluation run. Also a wiring-only SST-2 smoke arm. |
+| `external/` | Frozen inputs referenced by the seal: pilot code, frozen LLM labels, and a regression fixture. The two SST-2 text files are fetched by `fetch_sst2.py`. |
+| `theory/proof_note.md` | Joint √n limit for (θ_j, ψ_j) on a frozen partition when the pool and gold fits share the gold items, with the explicit overlap covariance. |
+| `hcc_prototype/` | Synthetic materials, scoring rules, unit tests, and an enrollment-planning simulation for the planned decomposed-vs-signed display study (Study 1). |
+| `fetch_sst2.py`, `replay.py` | Fetch the SST-2 inputs and re-run the sealed evaluation and the smoke arm from this repository. |
+
+## Sealed evaluation
+
+### Protocol
+1. Development runs used fixed development seeds. The three development snapshots referenced by the seal are included (`sealed_eval/dev_results*.json`); earlier development choices are described in the preregistration.
+2. The preregistration (`eval_PREREG.md`), harness, planner lock, and development results were frozen. Their SHA-256 values, together with those of the external inputs, the environment, and the fixed configuration, are in `MANIFEST.json`. The manifest digest is `af42f2afbab107a8b966a1eaaf21b0539e8b6da559838d680e2a50c1438a79b5`.
+3. After the digest was posted, two nonces were each committed by posting sha256(nonce) and then revealed. The posted commits are `2cb477e2a083b7b31564b1ce00aaa45147031d371ea9ff807add8b56e467cb6d` and `bf56d86aa8b244dfbc0a1ff0d5668d83fafb840887735f96109c548c06b12754` (`COMMITS.json`). The seed is `int(sha256(digest + nonce_1 + nonce_2)[:8], 16) = 2480328613` (`SEED.json`); the harness recomputes this derivation and checks each nonce against its commit before running.
+4. The evaluation ran once. The output is `eval_results.json` (SHA-256 `ee15e73a9a755b7868736a3e4ce126950496084017d1110db61f59f2f8a5c23c`).
+
+### Files are kept as sealed
+After `fetch_sst2.py`, every file in `sealed_eval/` and `external/` is byte-identical to the sealed version, so `MANIFEST.json` can be checked directly. As a result, these files keep artifacts of the original working environment:
+- absolute paths of the original machine;
+- field and argument names (`ext-claude-2`, `ext-codex`) that label the two nonce providers;
+- working notes in Korean in `eval_PREREG.md`, including two development-stage amendments (N1: post-stratified variance; N2: 20,000 T4 replicates) made after the development runs and before the seal, recorded in §9.
+
+`replay.py` redirects the paths at run time without changing any sealed file.
+
+### Results (from `eval_results.json`)
+- **H2 fixed-partition gate (primary arm, BY-style intervals).** The gate was met in 7 of 8 regimes.
+  - Coverage, wrong-sign rate among declared non-null features, and declaration rate met their criteria in all 8 regimes: coverage 0.948–0.971, wrong-sign ≤ 0.0096, declaration rate 0.268–0.821.
+  - In Family B, merged partition, n = 400, the exact-null false-declaration rate was 0.080 (40/500) against a cap of 0.0767. This regime did not meet the gate.
+  - Coverage is judged with the BY-style selection-adjusted interval as preregistered. The unadjusted intervals are also reported in the file.
+- **T4 variance-formula check (fine partition, n = 800 and 1,600).** A 36/36 and B 30/30 checks fall within the 10% marginal-variance and 0.05 standardized cross-covariance limits.
+- **H3 gold-budget planner.** The planner, the support-only rule, and the fixed 1,600 rule all recommended n = 1,600 in both families. Resolution was 0.994 for A and 0.986 for B. Over-recommendation was 0.546 for A and 0.335 for B, and under-recommendation was 0. The width factor 1.5 was not exercised.
+- **SST-2 smoke arm** (`sst2_smoke_results.json`). This run is a wiring check with no gate, and its numbers are not evidence for any hypothesis.
+
+### Replay
+Requirements:
+- Python 3.14.9 with NumPy 2.5.4 for the harness.
+- `/usr/bin/python3` with Python 3.14.4, NumPy 2.5.4, pandas 3.1.1, SciPy 1.18.1, scikit-learn 1.9.1, and pyarrow 26.0.1. The evaluation replay validates both recorded environments and all sealed inputs against the manifest. The standalone smoke replay was tested with the versions listed above but does not check them itself; run `sha256sum -c SHA256SUMS` first to check its inputs.
+
+```
+/usr/bin/python3 -B fetch_sst2.py                  # once; downloads and checks the SST-2 inputs
+sha256sum -c SHA256SUMS
+python -B replay.py eval --out /tmp/replay.json    # ~5-7 min
+cmp /tmp/replay.json sealed_eval/eval_results.json
+/usr/bin/python3 -B replay.py smoke --out-dir /tmp/smoke
+cmp /tmp/smoke/sst2_smoke_results.json sealed_eval/sst2_smoke_results.json
+```
+
+## Theory note
+`theory/proof_note.md` states and proves the joint limit with the stated assumptions: simple-random gold, a partition frozen on a proxy split independent of the pool, and a consistent tuning sequence. It also covers the equivalence of the plug-in and post-stratified variance estimators. The note gives a standard delta-method/CLT argument and does not cover adaptive partitions, nonlinear learners, or cross-fitting.
+
+## HCC prototype
+See `hcc_prototype/README.md`. It contains 13 unit tests, and the build is byte-reproducible. Task difficulty is not calibrated, and the power simulation is for enrollment planning only.
+
+## Data
+- SST-2 sentences: Socher et al., 2013, *Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank*. They are not redistributed here. `fetch_sst2.py` downloads the train split from the Hugging Face dataset `stanfordnlp/sst2` at a pinned revision, rebuilds the 8,000-item sample with the sealed sampling code, and checks both files against the sealed SHA-256 values.
+- `labels_P*.jsonl`: item indices, parsed labels, raw model responses, and model identifiers (the two SST-2 text input files are obtained separately), produced by a locally served open-weight LLM following three annotation policies (`external/pilot/label_sst2.py`).
+
+## License
+MIT (see `LICENSE`). Third-party data keep their original terms.

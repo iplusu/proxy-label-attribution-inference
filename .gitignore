@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+external/pilot/data/sst2_items.csv
+external/pilot/data/data/
+*.part

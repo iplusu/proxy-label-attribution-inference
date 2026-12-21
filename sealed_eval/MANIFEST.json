@@ -1,0 +1,67 @@
+{
+ "files": {
+  "eval_PREREG.md": "4bb3013c4c18ad55a074b20bb09d3daee893f5b2d94fb35b810130a264ae0541",
+  "eval_harness.py": "7b81acd4de068b7e395f882250223e0b2b4895285538b10034ce78eec00a0624",
+  "sst2_smoke.py": "d1d4f7a1285091e24e872388a2f79ec5e2b43a40b98c2f7d96407bfcab07329c",
+  "planner_lock.json": "f6086450be37c51f0b1052e02ac14144a78c9e39cc6878b45f6258f8dcdab928",
+  "dev_results.json": "0660b6d1b423a7cfd737e0e56bc5279dd7f3d5d8400f9612d8a107691c45488f",
+  "dev_results_v2_expectedvar.json": "e94503d128e0de54b1ddbcb59793a2962027de545c027c452e64ece4ff91f8c2",
+  "dev_results_v4_t4r5000.json": "5be752001b618e132aaeb00be34b38164906d4c2d7e400e2b4eda8a6f473f8d9"
+ },
+ "external": {
+  "leader_checks/fixture_results_dc.json": "89445b8c91111c52956ae820c0b23fdfa68c428b2c191bca3a07a242325c2a47",
+  "pilot/pilot.py": "621268d13c808c2ef383894a4f7883ede1953057e1bda72e87595bf2b598ac11",
+  "pilot/label_sst2.py": "99f0c50b981743ab0f7f7239362b3bc5d2ec90b1628e8a0a9fb9691a011cb4c3",
+  "pilot/mpaa/src/__init__.py": "3a82d76b4ad3474ed14ef46f11efa0d5c37a9eb627e39937bfd702e39db2cfbc",
+  "pilot/mpaa/src/explainers/__init__.py": "2da5c135beb1fd4e8e0370689e3728e5232ac05258502bba08544261efbc8209",
+  "pilot/mpaa/src/explainers/robust_proxy.py": "92587eb82b35fa49a83c7eabd52ea2322d71699e13559205bc6058c617ef369f",
+  "pilot/data/sst2_items.csv": "5e141f723e2f911246460c65cae60d4c57bfdb85de2a13e217346112734887a6",
+  "pilot/data/labels_P1.jsonl": "347a45be8ba9370f7857a31b2ac32b70c1531ec740a809111ff42215db2f907d",
+  "pilot/data/labels_P2.jsonl": "08e822c19d00532b90b21a87df1b734b5c6b1e17a6e310bd2c60bde8125c2e76",
+  "pilot/data/labels_P3.jsonl": "b4c6960c4ab1c15fb650cb9ac1695159f0e3d9dfa84c389d321ec4ec017a1f54",
+  "pilot/data/data/train-00000-of-00001.parquet": "c7921283b75a42e685f50edecb96798607ea0fcbfd0739ee8975f22c12d55f09"
+ },
+ "env": {
+  "python": "3.14.9",
+  "numpy": "2.5.4",
+  "python_executable": "/home/ubuntu/.hermes/installs/5f0a1ff4045d044e/environments/fbd962025bb146319231e05ba3c093ec/venv/bin/python3",
+  "smoke": "3.14.4 2.5.4 3.1.1 1.18.1 1.9.1 pyarrow 26.0.1"
+ },
+ "config": {
+  "reps": 500,
+  "families": [
+   "A",
+   "B"
+  ],
+  "splits": [
+   "fine",
+   "merge"
+  ],
+  "budgets": [
+   100,
+   200,
+   400,
+   800,
+   1600
+  ],
+  "delta": 0.02,
+  "merge_expected": 10,
+  "t4_reps": 20000,
+  "gate_regimes": [
+   "A-fine-800",
+   "A-fine-1600",
+   "A-merge-400",
+   "A-merge-800",
+   "A-merge-1600",
+   "B-fine-800",
+   "B-fine-1600",
+   "B-merge-400",
+   "B-merge-800",
+   "B-merge-1600"
+  ],
+  "primary": [
+   "ours",
+   "by_style"
+  ]
+ }
+}

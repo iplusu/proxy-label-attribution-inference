@@ -1,0 +1,72 @@
+{
+ "features": 45,
+ "pool": 7997,
+ "reference_items": 7958,
+ "unparsed": 3,
+ "policy_features": [
+  "funny",
+  "comedy",
+  "laughs",
+  "humor",
+  "hilarious",
+  "director",
+  "filmmaker",
+  "directed"
+ ],
+ "by_n": {
+  "100": {
+   "ppi": {
+    "declared": 1174,
+    "declared_rate": 0.5217777777777778,
+    "declared_nonzero_ref": 1108,
+    "wrong_among_declared_nonzero_ref": 0.03700361010830325,
+    "ref_coverage": 0.7253333333333334,
+    "median_width": 1.7542348924666913
+   },
+   "gold_only": {
+    "declared": 938,
+    "declared_rate": 0.41688888888888886,
+    "declared_nonzero_ref": 839,
+    "wrong_among_declared_nonzero_ref": 0.08224076281287247,
+    "ref_coverage": 0.5288888888888889,
+    "median_width": 2.251275445272899
+   }
+  },
+  "400": {
+   "ppi": {
+    "declared": 1302,
+    "declared_rate": 0.5786666666666667,
+    "declared_nonzero_ref": 1278,
+    "wrong_among_declared_nonzero_ref": 0.001564945226917058,
+    "ref_coverage": 0.8884444444444445,
+    "median_width": 1.4500374140109917
+   },
+   "gold_only": {
+    "declared": 985,
+    "declared_rate": 0.43777777777777777,
+    "declared_nonzero_ref": 948,
+    "wrong_among_declared_nonzero_ref": 0.0010548523206751054,
+    "ref_coverage": 0.8453333333333334,
+    "median_width": 1.8100836479888152
+   }
+  },
+  "1600": {
+   "ppi": {
+    "declared": 1717,
+    "declared_rate": 0.7631111111111111,
+    "declared_nonzero_ref": 1694,
+    "wrong_among_declared_nonzero_ref": 0.0,
+    "ref_coverage": 0.9057777777777778,
+    "median_width": 0.8790810214728315
+   },
+   "gold_only": {
+    "declared": 1618,
+    "declared_rate": 0.7191111111111111,
+    "declared_nonzero_ref": 1597,
+    "wrong_among_declared_nonzero_ref": 0.0,
+    "ref_coverage": 0.9173333333333333,
+    "median_width": 1.0514503721967443
+   }
+  }
+ }
+}

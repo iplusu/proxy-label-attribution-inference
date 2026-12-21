@@ -1,0 +1,270 @@
+{
+ "assignment": "participant k -> sequence k mod 4 (block-randomized)",
+ "displays": [
+  "signed",
+  "decomposed"
+ ],
+ "n_trials": 12,
+ "sequences": [
+  {
+   "sequence": 0,
+   "trials": [
+    {
+     "display": "signed",
+     "task": 0,
+     "trial": 0
+    },
+    {
+     "display": "decomposed",
+     "task": 1,
+     "trial": 1
+    },
+    {
+     "display": "signed",
+     "task": 2,
+     "trial": 2
+    },
+    {
+     "display": "decomposed",
+     "task": 3,
+     "trial": 3
+    },
+    {
+     "display": "signed",
+     "task": 4,
+     "trial": 4
+    },
+    {
+     "display": "decomposed",
+     "task": 5,
+     "trial": 5
+    },
+    {
+     "display": "signed",
+     "task": 6,
+     "trial": 6
+    },
+    {
+     "display": "decomposed",
+     "task": 7,
+     "trial": 7
+    },
+    {
+     "display": "signed",
+     "task": 8,
+     "trial": 8
+    },
+    {
+     "display": "decomposed",
+     "task": 9,
+     "trial": 9
+    },
+    {
+     "display": "signed",
+     "task": 10,
+     "trial": 10
+    },
+    {
+     "display": "decomposed",
+     "task": 11,
+     "trial": 11
+    }
+   ]
+  },
+  {
+   "sequence": 1,
+   "trials": [
+    {
+     "display": "decomposed",
+     "task": 0,
+     "trial": 0
+    },
+    {
+     "display": "signed",
+     "task": 1,
+     "trial": 1
+    },
+    {
+     "display": "decomposed",
+     "task": 2,
+     "trial": 2
+    },
+    {
+     "display": "signed",
+     "task": 3,
+     "trial": 3
+    },
+    {
+     "display": "decomposed",
+     "task": 4,
+     "trial": 4
+    },
+    {
+     "display": "signed",
+     "task": 5,
+     "trial": 5
+    },
+    {
+     "display": "decomposed",
+     "task": 6,
+     "trial": 6
+    },
+    {
+     "display": "signed",
+     "task": 7,
+     "trial": 7
+    },
+    {
+     "display": "decomposed",
+     "task": 8,
+     "trial": 8
+    },
+    {
+     "display": "signed",
+     "task": 9,
+     "trial": 9
+    },
+    {
+     "display": "decomposed",
+     "task": 10,
+     "trial": 10
+    },
+    {
+     "display": "signed",
+     "task": 11,
+     "trial": 11
+    }
+   ]
+  },
+  {
+   "sequence": 2,
+   "trials": [
+    {
+     "display": "signed",
+     "task": 11,
+     "trial": 0
+    },
+    {
+     "display": "decomposed",
+     "task": 10,
+     "trial": 1
+    },
+    {
+     "display": "signed",
+     "task": 9,
+     "trial": 2
+    },
+    {
+     "display": "decomposed",
+     "task": 8,
+     "trial": 3
+    },
+    {
+     "display": "signed",
+     "task": 7,
+     "trial": 4
+    },
+    {
+     "display": "decomposed",
+     "task": 6,
+     "trial": 5
+    },
+    {
+     "display": "signed",
+     "task": 5,
+     "trial": 6
+    },
+    {
+     "display": "decomposed",
+     "task": 4,
+     "trial": 7
+    },
+    {
+     "display": "signed",
+     "task": 3,
+     "trial": 8
+    },
+    {
+     "display": "decomposed",
+     "task": 2,
+     "trial": 9
+    },
+    {
+     "display": "signed",
+     "task": 1,
+     "trial": 10
+    },
+    {
+     "display": "decomposed",
+     "task": 0,
+     "trial": 11
+    }
+   ]
+  },
+  {
+   "sequence": 3,
+   "trials": [
+    {
+     "display": "decomposed",
+     "task": 11,
+     "trial": 0
+    },
+    {
+     "display": "signed",
+     "task": 10,
+     "trial": 1
+    },
+    {
+     "display": "decomposed",
+     "task": 9,
+     "trial": 2
+    },
+    {
+     "display": "signed",
+     "task": 8,
+     "trial": 3
+    },
+    {
+     "display": "decomposed",
+     "task": 7,
+     "trial": 4
+    },
+    {
+     "display": "signed",
+     "task": 6,
+     "trial": 5
+    },
+    {
+     "display": "decomposed",
+     "task": 5,
+     "trial": 6
+    },
+    {
+     "display": "signed",
+     "task": 4,
+     "trial": 7
+    },
+    {
+     "display": "decomposed",
+     "task": 3,
+     "trial": 8
+    },
+    {
+     "display": "signed",
+     "task": 2,
+     "trial": 9
+    },
+    {
+     "display": "decomposed",
+     "task": 1,
+     "trial": 10
+    },
+    {
+     "display": "signed",
+     "task": 0,
+     "trial": 11
+    }
+   ]
+  }
+ ]
+}

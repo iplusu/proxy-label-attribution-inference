@@ -1,0 +1,11 @@
+{
+ "analysis_plan": "mixed-effects model with random intercepts for participant and task and a participant-by-display random slope (Study 1); power_sim.py uses the participant-level paired contrast for enrollment planning",
+ "budget": 200,
+ "primary": "flagging F1 vs features with |psi| >= psi_min; truth sets non-empty by construction; empty response F1 = 0",
+ "psi_min": 0.1,
+ "secondary": [
+  "relative allocation regret (L(x)-L*)/L*, L = sum_s w_s^2 sd_s^2/(n0_s + x_s), unit cost; allocations with wrong length, non-integer or negative entries, or wrong total reported as invalid",
+  "Brier score of stated confidence (0-100 slider divided by 100) over flagged features (undefined with no flags)",
+  "time on trial"
+ ]
+}

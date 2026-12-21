@@ -1,0 +1,56 @@
+{
+ "A": {
+  "family": "A",
+  "targets": [
+   0,
+   1,
+   2,
+   5
+  ],
+  "n_sup": {
+   "0": 963.9,
+   "1": 963.9,
+   "2": 963.9,
+   "5": 963.9
+  },
+  "planner_uncapped_median": 963.9,
+  "planner_n": 1600,
+  "support_only_uncapped": 963.9,
+  "support_only_n": 1600,
+  "fixed_n": 1600,
+  "dev_reps": 200,
+  "power_branch_rate": 0.0,
+  "power_binding_rate": 0.0,
+  "dev_uncapped_quantiles": {
+   "0.1": 963.9,
+   "0.5": 963.9,
+   "0.9": 963.9
+  }
+ },
+ "B": {
+  "family": "B",
+  "targets": [
+   0,
+   1,
+   4
+  ],
+  "n_sup": {
+   "0": 1039.0,
+   "1": 1039.0,
+   "4": 1039.0
+  },
+  "planner_uncapped_median": 1039.0,
+  "planner_n": 1600,
+  "support_only_uncapped": 1039.0,
+  "support_only_n": 1600,
+  "fixed_n": 1600,
+  "dev_reps": 200,
+  "power_branch_rate": 0.0,
+  "power_binding_rate": 0.0,
+  "dev_uncapped_quantiles": {
+   "0.1": 1039.0,
+   "0.5": 1039.0,
+   "0.9": 1039.0
+  }
+ }
+}
