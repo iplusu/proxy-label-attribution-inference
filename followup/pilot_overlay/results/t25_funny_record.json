@@ -1,0 +1,11 @@
+{
+ "feature": "funny",
+ "n": 400,
+ "draws": 50,
+ "theta_mean": 0.06340057122864251,
+ "theta_ci_contains_0": 0.94,
+ "psi_mean": -0.31861410342003027,
+ "psi_ci_excludes_0": 1.0,
+ "annotator_share_of_mean_estimates": 0.8340362937969593,
+ "attribution_scale": 0.09615835524417211
+}

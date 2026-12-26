@@ -1,6 +1,6 @@
 # Proxy-label attribution inference: sealed simulation, proof note, and HCC prototype
 
-Reproducibility artifact for an NSF proposal on inference for feature attributions when training labels come from LLMs, labeling functions, or rule-based extractors and a small verified (gold) subset is available. It contains three parts, each of which runs on a CPU. No new human-participant data were collected; the wiring check uses the pre-existing SST-2 benchmark.
+Reproducibility artifact for an NSF proposal on inference for feature attributions when training labels come from LLMs, labeling functions, or rule-based extractors and a small verified (gold) subset is available. It contains three parts and, from v1.0.1, a set of follow-up analyses. Everything runs on a CPU. No new human-participant data were collected; the wiring check uses the pre-existing SST-2 benchmark.
 
 | Directory | Contents |
 |---|---|
@@ -8,6 +8,7 @@ Reproducibility artifact for an NSF proposal on inference for feature attributio
 | `external/` | Frozen inputs referenced by the seal: pilot code, frozen LLM labels, and a regression fixture. The two SST-2 text files are fetched by `fetch_sst2.py`. |
 | `theory/proof_note.md` | Joint √n limit for (θ_j, ψ_j) on a frozen partition when the pool and gold fits share the gold items, with the explicit overlap covariance. |
 | `hcc_prototype/` | Synthetic materials, scoring rules, unit tests, and an enrollment-planning simulation for the planned decomposed-vs-signed display study (Study 1). |
+| `followup/` | Added in v1.0.1: pilot results, a prespecified rerun with feature-specific weights (6 of 8 criteria met), policy-layer comparisons, and the gradient-boosted-tree pilot. See `followup/README.md`. |
 | `fetch_sst2.py`, `replay.py` | Fetch the SST-2 inputs and re-run the sealed evaluation and the smoke arm from this repository. |
 
 ## Sealed evaluation

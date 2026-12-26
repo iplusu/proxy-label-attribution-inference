@@ -1,0 +1,1 @@
+873b4b47a118e1b8ad67192a5dc879ade208cdf7a29f51d7399c88dccc4fff59 review_v3_ext-claude-2.md(APPROVE) review_ext-claude-3.md(E1-E4 적용 조건부 APPROVE, sha 일치) 2026-12-26 11:48:48 EST

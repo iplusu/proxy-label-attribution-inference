@@ -1,0 +1,15 @@
+dataset,method,n,recall,wrong,target_wrong
+sst2,gold_unif_layered,25,0.9194871794871795,0.044000000000000004,0.2475
+sst2,gold_unif_layered,50,0.9241025641025641,0.050666666666666665,0.285
+sst2,gold_unif_layered,100,0.9194871794871795,0.04177777777777778,0.235
+sst2,gold_unif_layered,200,0.9164102564102565,0.025333333333333333,0.1425
+sst2,gold_unif_layered,400,0.9256410256410257,0.016,0.09
+sst2,gold_unif_layered,800,0.9333333333333332,0.009333333333333334,0.0525
+sst2,gold_unif_layered,1600,0.9451282051282051,0.011555555555555557,0.065
+synthetic,gold_unif_layered,25,0.9079999999999999,0.045,0.18
+synthetic,gold_unif_layered,50,0.932,0.0125,0.05
+synthetic,gold_unif_layered,100,0.98,0.0125,0.05
+synthetic,gold_unif_layered,200,0.996,0.0075,0.03
+synthetic,gold_unif_layered,400,1.0,0.0125,0.05
+synthetic,gold_unif_layered,800,1.0,0.005,0.02
+synthetic,gold_unif_layered,1600,1.0,0.005,0.02

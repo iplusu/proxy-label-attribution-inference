@@ -1,0 +1,21 @@
+{
+ "sst2_pool": 7997,
+ "reference_fix": "v3: requested ids + exact texts excluded",
+ "sst2_truth_n": 7958,
+ "unparsed_dropped": 3,
+ "llm_agreement_with_gold": {
+  "P2": 0.8476928848318119,
+  "P3": 0.8809553582593472,
+  "P1": 0.9479804926847568
+ },
+ "policy_feature_idx": [
+  31,
+  32,
+  33,
+  34,
+  35,
+  36,
+  37,
+  38
+ ]
+}
