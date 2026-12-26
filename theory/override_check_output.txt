@@ -1,0 +1,11 @@
+corollary 2 common factor (predicted) 0.5250
+x1 gold +0.18552 annotator +0.09743 predicted +0.09716 z 1.15
+x3 gold +0.11093 annotator +0.05846 predicted +0.05829 z 0.68
+x4 gold -0.09239 annotator -0.04835 predicted -0.04858 z 0.94
+x5 gold +0.07382 annotator +0.03858 predicted +0.03886 z -1.15
+x7 gold +0.00011 annotator -0.00026 predicted +0.00000 z -1.05
+x8 gold -0.00019 annotator -0.00005 predicted +0.00000 z -0.22
+policy features (no guarantee): {'x2': (np.float64(-0.1481), np.float64(0.0436)), 'x6': (np.float64(0.0001), np.float64(0.0518))}
+logistic refit ratios annotator/gold, nonzero off-policy: [0.528 0.54  0.52  0.533]
+counterexample gold +0.1002 annotator -0.0351 (theory +0.1000, -0.0350)
+nonaffine gold +0.0501 annotator -0.0104 decomposition -0.0106 (sign reversed through delta)

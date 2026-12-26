@@ -1,14 +1,15 @@
 # Proxy-label attribution inference: sealed simulation, proof note, and HCC prototype
 
-Reproducibility artifact for an NSF proposal on inference for feature attributions when training labels come from LLMs, labeling functions, or rule-based extractors and a small verified (gold) subset is available. It contains three parts and, from v1.0.1, a set of follow-up analyses. Everything runs on a CPU. No new human-participant data were collected; the wiring check uses the pre-existing SST-2 benchmark.
+Reproducibility artifact for an NSF proposal on inference for feature attributions when training labels come from LLMs, labeling functions, or rule-based extractors and a small verified (gold) subset is available. It contains three parts, follow-up analyses added in v1.0.1, and a labeling-function check and a second theory note added in v1.0.2. Everything runs on a CPU. No new human-participant data were collected; the wiring check uses the pre-existing SST-2 benchmark, and the labeling-function check uses pre-existing WRENCH tasks.
 
 | Directory | Contents |
 |---|---|
 | `sealed_eval/` | Prespecified simulation (fixed partition, two known-truth families A and B), its preregistration, the disclosed development runs, the seal (manifest, commit–reveal seed), and the single evaluation run. Also a wiring-only SST-2 smoke arm. |
 | `external/` | Frozen inputs referenced by the seal: pilot code, frozen LLM labels, and a regression fixture. The two SST-2 text files are fetched by `fetch_sst2.py`. |
 | `theory/proof_note.md` | Joint √n limit for (θ_j, ψ_j) on a frozen partition when the pool and gold fits share the gold items, with the explicit overlap covariance. |
+| `theory/override_note.md` | Added in v1.0.2: when off-policy least-squares coefficients keep their signs under rules that override labels, with proof and numerical checks. |
 | `hcc_prototype/` | Synthetic materials, scoring rules, unit tests, and an enrollment-planning simulation for the planned decomposed-vs-signed display study (Study 1). |
-| `followup/` | Added in v1.0.1: pilot results, a prespecified rerun with feature-specific weights (6 of 8 criteria met), policy-layer comparisons, and the gradient-boosted-tree pilot. See `followup/README.md`. |
+| `followup/` | Added in v1.0.1: pilot results, a prespecified rerun with feature-specific weights (6 of 8 criteria met), policy-layer comparisons, and the gradient-boosted-tree pilot. See `followup/README.md`. From v1.0.2 it also holds `wrench_lf_check/`, a prespecified check of sign reversals under WRENCH labeling functions (criterion not met; 0 reversals). |
 | `fetch_sst2.py`, `replay.py` | Fetch the SST-2 inputs and re-run the sealed evaluation and the smoke arm from this repository. |
 
 ## Sealed evaluation
@@ -53,11 +54,18 @@ cmp /tmp/smoke/sst2_smoke_results.json sealed_eval/sst2_smoke_results.json
 ## Theory note
 `theory/proof_note.md` states and proves the joint limit with the stated assumptions: simple-random gold, a partition frozen on a proxy split independent of the pool, and a consistent tuning sequence. It also covers the equivalence of the plug-in and post-stratified variance estimators. The note gives a standard delta-method/CLT argument and does not cover adaptive partitions, nonlinear learners, or cross-fitting.
 
+`theory/override_note.md` (v1.0.2) covers labels that are flipped at random and then overridden by a rule on the policy features. It gives an exact decomposition of the off-policy least-squares coefficients, a sign-preservation condition, and the Gaussian index-model case. The formulas in both notes use notation that GitHub renders correctly; the mathematics of `proof_note.md` is unchanged from v1.0.0. `theory/override_check.py` reproduces `theory/override_check_output.txt`:
+
+```
+(cd theory && python -B override_check.py ../external/pilot)
+```
+
 ## HCC prototype
 See `hcc_prototype/README.md`. It contains 13 unit tests, and the build is byte-reproducible. Task difficulty is not calibrated, and the power simulation is for enrollment planning only.
 
 ## Data
 - SST-2 sentences: Socher et al., 2013, *Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank*. They are not redistributed here. `fetch_sst2.py` downloads the train split from the Hugging Face dataset `stanfordnlp/sst2` at a pinned revision, rebuilds the 8,000-item sample with the sealed sampling code, and checks both files against the sealed SHA-256 values.
+- WRENCH tasks (IMDb, Yelp, YouTube, SMS): Zhang et al., 2021, *WRENCH: A Comprehensive Benchmark for Weak Supervision*. They are not redistributed here. `followup/wrench_lf_check/fetch_wrench.py` downloads them at a pinned revision and checks their SHA-256 values.
 - `labels_P*.jsonl`: item indices, parsed labels, raw model responses, and model identifiers (the two SST-2 text input files are obtained separately), produced by a locally served open-weight LLM following three annotation policies (`external/pilot/label_sst2.py`).
 
 ## License
