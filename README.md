@@ -1,6 +1,6 @@
 # Proxy-label attribution inference: sealed simulation, proof note, and HCC prototype
 
-Reproducibility artifact for an NSF proposal on inference for feature attributions when training labels come from LLMs, labeling functions, or rule-based extractors and a small verified (gold) subset is available. It contains three parts, follow-up analyses added in v1.0.1, and a labeling-function check and a second theory note added in v1.0.2. Everything runs on a CPU. No new human-participant data were collected; the wiring check uses the pre-existing SST-2 benchmark, and the labeling-function check uses pre-existing WRENCH tasks.
+Reproducibility artifact for an NSF proposal on inference for feature attributions when training labels come from LLMs, labeling functions, or rule-based extractors and a small verified (gold) subset is available. It contains three parts, follow-up analyses added in v1.0.1, a labeling-function check and a second theory note added in v1.0.2, and a published-guideline check added in v1.0.3. Everything runs on a CPU. No new human-participant data were collected; the wiring check uses the pre-existing SST-2 benchmark, the labeling-function check uses pre-existing WRENCH tasks, and the published-guideline check uses two pre-existing hate-speech datasets.
 
 | Directory | Contents |
 |---|---|
@@ -9,7 +9,7 @@ Reproducibility artifact for an NSF proposal on inference for feature attributio
 | `theory/proof_note.md` | Joint √n limit for (θ_j, ψ_j) on a frozen partition when the pool and gold fits share the gold items, with the explicit overlap covariance. |
 | `theory/override_note.md` | Added in v1.0.2: when off-policy least-squares coefficients keep their signs under rules that override labels, with proof and numerical checks. |
 | `hcc_prototype/` | Synthetic materials, scoring rules, unit tests, and an enrollment-planning simulation for the planned decomposed-vs-signed display study (Study 1). |
-| `followup/` | Added in v1.0.1: pilot results, a prespecified rerun with feature-specific weights (6 of 8 criteria met), policy-layer comparisons, and the gradient-boosted-tree pilot. See `followup/README.md`. From v1.0.2 it also holds `wrench_lf_check/`, a prespecified check of sign reversals under WRENCH labeling functions (criterion not met; 0 reversals). |
+| `followup/` | Added in v1.0.1: pilot results, a prespecified rerun with feature-specific weights (6 of 8 criteria met), policy-layer comparisons, and the gradient-boosted-tree pilot. See `followup/README.md`. From v1.0.2 it also holds `wrench_lf_check/`, a prespecified check of sign reversals under WRENCH labeling functions (criterion not met; 0 reversals). From v1.0.3 it holds `guideline_check/`, a prespecified check with an annotation checklist published by other researchers (criterion met on one of two datasets, by one word; 0 of 4 and 0 of 7 slurs classified in advance reversed under the checklist). |
 | `fetch_sst2.py`, `replay.py` | Fetch the SST-2 inputs and re-run the sealed evaluation and the smoke arm from this repository. |
 
 ## Sealed evaluation
@@ -66,7 +66,8 @@ See `hcc_prototype/README.md`. It contains 13 unit tests, and the build is byte-
 ## Data
 - SST-2 sentences: Socher et al., 2013, *Recursive Deep Models for Semantic Compositionality Over a Sentiment Treebank*. They are not redistributed here. `fetch_sst2.py` downloads the train split from the Hugging Face dataset `stanfordnlp/sst2` at a pinned revision, rebuilds the 8,000-item sample with the sealed sampling code, and checks both files against the sealed SHA-256 values.
 - WRENCH tasks (IMDb, Yelp, YouTube, SMS): Zhang et al., 2021, *WRENCH: A Comprehensive Benchmark for Weak Supervision*. They are not redistributed here. `followup/wrench_lf_check/fetch_wrench.py` downloads them at a pinned revision and checks their SHA-256 values.
+- Davidson tweets (Davidson et al., 2017), HateXplain (Mathew et al., 2021), and the HurtLex lexicon (Bassignana et al., 2018): not redistributed here. `followup/guideline_check/fetch_data.py` downloads them at pinned revisions and checks their SHA-256 values. The posts and several files in that directory contain slurs; `followup/README.md` lists them.
 - `labels_P*.jsonl`: item indices, parsed labels, raw model responses, and model identifiers (the two SST-2 text input files are obtained separately), produced by a locally served open-weight LLM following three annotation policies (`external/pilot/label_sst2.py`).
 
 ## License
-MIT (see `LICENSE`). Third-party data keep their original terms.
+MIT (see `LICENSE`), with these exceptions in `followup/guideline_check/`: `plan.json` and `out/summary.json` contain word selections from HurtLex and are provided under CC BY-NC-SA 4.0; the checklist quoted in `g2_guideline.py` comes from an ACL Anthology paper under CC BY 4.0. Details are in `followup/guideline_check/THIRD_PARTY.md`. Third-party data keep their original terms.

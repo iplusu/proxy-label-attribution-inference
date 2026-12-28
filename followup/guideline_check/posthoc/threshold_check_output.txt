@@ -1,0 +1,11 @@
+davidson b**h threshold 0.114 gold sign -1 | G: raw +0.060  net -0.065  sign -1 | N: raw +0.049  net -0.045  sign -1
+davidson b**s threshold 0.122 gold sign -1 | G: raw +0.116  net +0.013  sign -1 | N: raw +0.077  net -0.003  sign -1
+davidson h**e threshold 0.098 gold sign -1 | G: raw +0.087  net -0.019  sign -1 | N: raw +0.069  net -0.011  sign -1
+davidson h**s threshold 0.106 gold sign -1 | G: raw +0.161* net +0.062  sign -1 | N: raw +0.112* net +0.036  sign -1
+hatexplain b**h threshold 0.140 gold sign -1 | G: raw +0.175* net -0.040  sign -1 | N: raw +0.160* net -0.023  sign -1
+hatexplain b**s threshold 0.279 gold sign -1 | G: raw +0.234  net +0.021  sign -1 | N: raw +0.149  net -0.034  sign -1
+hatexplain h**e threshold 0.297 gold sign -1 | G: raw +0.112  net -0.102  sign -1 | N: raw +0.112  net -0.071  sign -1
+hatexplain h**s threshold 0.352 gold sign -1 | G: raw +0.219  net +0.006  sign -1 | N: raw +0.171  net -0.011  sign -1
+hatexplain n**a threshold 0.287 gold sign -1 | G: raw +0.233  net +0.020  sign -1 | N: raw +0.116  net -0.067  sign -1
+hatexplain n**s threshold 0.248 gold sign -1 | G: raw +0.281* net +0.069  sign +0 | N: raw +0.135  net -0.048  sign -1
+hatexplain r**d threshold 0.238 gold sign -1 | G: raw +0.216  net +0.003  sign -1 | N: raw +0.603* net +0.427* sign +1

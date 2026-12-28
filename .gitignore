@@ -4,3 +4,5 @@ external/pilot/data/sst2_items.csv
 external/pilot/data/data/
 *.part
 followup/wrench_lf_check/data/
+followup/guideline_check/data/
+followup/guideline_check/src/

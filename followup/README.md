@@ -1,12 +1,13 @@
-# Follow-up analyses (added in v1.0.1 and v1.0.2)
+# Follow-up analyses (added in v1.0.1, v1.0.2, and v1.0.3)
 
-Sections 1-4 use the pilot code and frozen labels in `external/pilot/`. Section 5 uses public WRENCH tasks. No sealed file changed.
+Sections 1-4 use the pilot code and frozen labels in `external/pilot/`. Section 5 uses public WRENCH tasks, and section 6 uses two public hate-speech datasets. No sealed file changed.
 
 | Path | Contents |
 |---|---|
 | `pilot_overlay/` | Pilot results, the gradient-boosted-tree pilot, uniform gold-only baselines, and exploratory diagnostics. The files keep the original pilot directory layout. |
 | `g1_rerun/` | Prespecified rerun of the logistic pilot with feature-specific weights: frozen rules, code, raw rows, and summary. |
 | `wrench_lf_check/` | Added in v1.0.2. Prespecified check of attribution sign reversals under labeling functions written by others: frozen rules, code, and results. |
+| `guideline_check/` | Added in v1.0.3. Prespecified check of attribution sign reversals when an LLM follows a published annotation checklist: frozen rules, code, labels, results, and a post hoc calculation. |
 | `make_workdir.py` | Combines `external/pilot/` and `pilot_overlay/` into a runnable pilot directory. |
 
 ## 1. Prespecified rerun with feature-specific weights (`g1_rerun/`)
@@ -80,3 +81,39 @@ python -B fetch_wrench.py
 python -B w1_wrench.py --selftest
 OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 python -B replay.py          # about 1 min; compares with out/summary.json
 ```
+
+## 6. An annotation checklist written by others (`guideline_check/`)
+**Content note.** `plan.json`, `out/summary.json`, `PREREG.md`, `g2_guideline.py`, and the downloaded data and paper contain slurs. This page gives counts.
+
+- **Question.** Does an annotation guideline published by other researchers reverse the sign of word attributions relative to human labels, and does the guideline itself cause the reversals?
+- **Design.** The pilot's annotator LLM labeled 17,340 Davidson tweets and 14,077 HateXplain posts twice: under the 11-item hate-speech checklist of Waseem and Hovy (2016), and under a neutral prompt that omits the checklist. The estimator and reversal rule are those of section 5. Each dataset has 109 words: 9 targets of the slur criterion selected from HurtLex and the 100 most frequent other words.
+- **Choice of data.** The author knew the WRENCH result, expected reversals here, and chose this pair because the checklist's slur criterion differs from the datasets' definitions of hate speech. The check shows whether such reversals can occur; it does not estimate how often they occur in practice.
+- **Outcome: criterion met on HateXplain only, by one word** (branch `PASS_GUIDELINE`).
+
+| | Davidson | HateXplain |
+|---|---|---|
+| posts analyzed | 17,213 | 13,354 |
+| reversals under the checklist | 0 of 109 | 1 of 109 |
+| reversals under the neutral prompt | 0 of 109 | 2 of 109 |
+| slurs classified in advance as opposing the checklist | 4 | 7 |
+| of these, reversed under the checklist | 0 | 0 |
+| of these, reversed under the neutral prompt | 0 | 1 |
+| share labeled hate speech, all posts: human / neutral / checklist | 0.057 / 0.136 / 0.161 | 0.312 / 0.495 / 0.525 |
+| share labeled hate speech under the checklist, posts with each opposing slur | 0.08-0.18 | 0.16-0.40 |
+
+The word that reversed under the checklist is *ghetto*. It lies outside the slur set classified in advance. It was stable in all bootstrap samples, did not reverse under the neutral prompt, and moved away from its human-label sign in all 400 paired bootstrap comparisons. No slur that the author expected to reverse did so under the checklist, and the neutral prompt produced more reversals than the checklist.
+
+- **Post hoc calculation (`posthoc/`).** After the result, we simulated for each of the 11 slur-dataset pairs (7 distinct words) how far the positive rate must move to reverse its sign, and compared this threshold with the observed change. Measured relative to human labels alone, 3 of the 11 exceed the threshold under the checklist, and none reversed. Net of the change on all other posts, none exceeds it under the checklist; under the neutral prompt one does, and it is the one that reversed. The proposal therefore measures rule adherence net of the change on other items. This calculation uses 60 simulated draws per step and unadjusted 95% intervals, and it was not registered.
+- **Notes on the record.** `PREREG.md` is kept byte-identical to the frozen version, in Korean. Its rules were frozen by hash before labeling (`SHA256SUMS`, digest in `APPROVED.txt`); this is an internal record without an external time stamp, and publication came after the result. Before the freeze, one review round changed wording in `PREREG.md`; the code did not change. The author and the reviewers are AI agents working under the PI's direction. `DEVIATIONS.md` lists changes to the reporting text and to hypothesis H1 made after the result.
+- **Model.** The label files name the server alias `qwen38-a5000`. The model was Qwen4-35B-A3B-FP8, served by vLLM at temperature 0; its weight hash was not recorded in `PREREG.md`.
+- **Identifiers.** Label files hold row numbers (Davidson) and the post identifiers of the original HateXplain release, with the model's replies of at most four tokens. Every released label can be joined to the corresponding post in the source release. The labels are model output, including output from a deliberately selected checklist comparison. Do not use them to identify or judge authors.
+- **Terms.** See `guideline_check/THIRD_PARTY.md`.
+
+```
+cd guideline_check
+python -B fetch_data.py                 # downloads pinned inputs and checks every frozen file
+python -B g2_guideline.py --selftest
+OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 python -B replay.py                      # 3-4 min on 8 threads; compares with out/summary.json
+OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 python -B posthoc/threshold_check.py     # about 7 min
+```
+`fetch_data.py` needs `pdftotext` (Poppler; the frozen text came from version 26.01.0). `replay.py` repeats the analysis from the frozen labels. It reproduced `out/summary.json` byte for byte with 8 threads; with 1 thread it agreed within the tolerance set in the script. Repeating the labeling itself needs a server with the same model at the address in `g2_guideline.py`.

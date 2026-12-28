@@ -1,5 +1,5 @@
 {
-  "title": "Proxy-Label Attribution Inference: Sealed Simulation, Proof Notes, and Attribution-Audit Display Prototype (v1.0.2)",
+  "title": "Proxy-Label Attribution Inference: Sealed Simulation, Proof Notes, and Attribution-Audit Display Prototype (v1.0.3)",
   "upload_type": "software",
   "creators": [
     {
@@ -9,5 +9,5 @@
   ],
   "license": "MIT",
   "access_right": "open",
-  "description": "<p>Adds a prespecified check of attribution sign reversals under WRENCH labeling functions (<code>followup/wrench_lf_check/</code>; criterion not met, 0 reversals) and a theory note on override rules (<code>theory/override_note.md</code>). The sealed evaluation files are unchanged from v1.0.0.</p>"
+  "description": "<p>Adds a prespecified check of attribution sign reversals when an LLM labels two public hate-speech datasets under a checklist published by other researchers (<code>followup/guideline_check/</code>). The criterion was met on one of two datasets, by one word; 0 of 4 and 0 of 7 slurs classified in advance as opposing the checklist reversed under it. The sealed evaluation files are unchanged from v1.0.0. MIT license, except two files with word selections from HurtLex (CC BY-NC-SA 4.0) and a quoted annotation checklist (CC BY 4.0); see <code>followup/guideline_check/THIRD_PARTY.md</code>.</p>"
 }
