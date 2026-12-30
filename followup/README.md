@@ -1,4 +1,4 @@
-# Follow-up analyses (added in v1.0.1, v1.0.2, and v1.0.3; section 7 added after v1.0.3)
+# Follow-up analyses (added in v1.0.1, v1.0.2, v1.0.3, and v1.0.4)
 
 Sections 1-4 use the pilot code and frozen labels in `external/pilot/`. Section 5 uses public WRENCH tasks, section 6 uses two public hate-speech datasets, and section 7 reuses the data of sections 5 and 6. No sealed file changed.
 
@@ -8,7 +8,7 @@ Sections 1-4 use the pilot code and frozen labels in `external/pilot/`. Section 
 | `g1_rerun/` | Prespecified rerun of the logistic pilot with feature-specific weights: frozen rules, code, raw rows, and summary. |
 | `wrench_lf_check/` | Added in v1.0.2. Prespecified check of attribution sign reversals under labeling functions written by others: frozen rules, code, and results. |
 | `guideline_check/` | Added in v1.0.3. Prespecified check of attribution sign reversals when an LLM follows a published annotation checklist: frozen rules, code, labels, results, and a post hoc calculation. |
-| `magnitude_check/` | Added after v1.0.3. Exploratory, post hoc comparison of attribution magnitudes and ranks on the fits of sections 5 and 6. |
+| `magnitude_check/` | Added in v1.0.4. Exploratory, post hoc comparison of attribution magnitudes and ranks on the fits of sections 5 and 6. |
 | `make_workdir.py` | Combines `external/pilot/` and `pilot_overlay/` into a runnable pilot directory. |
 
 ## 1. Prespecified rerun with feature-specific weights (`g1_rerun/`)
