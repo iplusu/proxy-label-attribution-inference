@@ -1,0 +1,48 @@
+
+## imdb n=15729 d=135 pol=35 declared=60 null_changed=[0.2, 2]
+ [LF] top10=5 rho=0.428 polshare=0.423->0.780 ci=[0.318, 0.364] changed=40(pol 25) big=33(pol 18)
+    top10: gold-gold 8.485 gold-ann 5.085 diff -3.400 [-5.0, -2.0]
+    rho: gold-gold 0.762 gold-ann 0.422 diff -0.340 [-0.447, -0.241]
+    polshare: gold-gold 0.413 gold-ann 0.753 diff 0.340 [0.317, 0.365]
+     [('bad', True, [-0.0518, -0.2362], [1, 1]), ('worst', True, [-0.047, -0.0859], [3, 2]), ('interesting', True, [-0.0014, 0.0345], [111, 7]), ('terrible', True, [-0.0175, -0.047], [12, 4]), ('awful', True, [-0.0236, -0.0498], [6, 3]), ('good', True, [0.012, 0.0356], [23, 6]), ('horrible', True, [-0.0104, -0.0314], [29, 10]), ('waste', True, [-0.0255, -0.0457], [5, 5])]
+
+## yelp n=22502 d=155 pol=55 declared=80 null_changed=[0.15, 1]
+ [LF] top10=6 rho=0.477 polshare=0.464->0.795 ci=[0.283, 0.331] changed=51(pol 32) big=36(pol 17)
+    top10: gold-gold 8.710 gold-ann 5.945 diff -2.765 [-4.025, -1.0]
+    rho: gold-gold 0.842 gold-ann 0.460 diff -0.383 [-0.478, -0.295]
+    polshare: gold-gold 0.459 gold-ann 0.765 diff 0.306 [0.28, 0.33]
+     [('bad', True, [-0.0231, -0.0988], [6, 1]), ('good', True, [0.0222, 0.0774], [7, 2]), ('recommend', True, [0.0087, 0.0376], [39, 6]), ('friendly', True, [0.019, 0.0402], [11, 4]), ('food', False, [-0.0213, -0.0008], [9, 125]), ('love', False, [0.0254, 0.0054], [5, 37]), ('worst', True, [-0.022, -0.0399], [8, 5]), ('better', False, [-0.0181, -0.0002], [13, 150])]
+
+## davidson n=17213 d=109 pol=9 declared=22 null_changed=[0.2, 1]
+ [N] top10=8 rho=0.584 polshare=0.629->0.499 ci=[-0.158, -0.088] changed=14(pol 3) big=3(pol 1)
+    top10: gold-gold 8.505 gold-ann 7.465 diff -1.040 [-2.025, 1.0]
+    rho: gold-gold 0.588 gold-ann 0.512 diff -0.076 [-0.217, 0.064]
+    polshare: gold-gold 0.612 gold-ann 0.486 diff -0.125 [-0.154, -0.09]
+ [G] top10=9 rho=0.643 polshare=0.629->0.526 ci=[-0.138, -0.072] changed=14(pol 2) big=5(pol 1)
+    top10: gold-gold 8.505 gold-ann 7.765 diff -0.740 [-2.0, 1.0]
+    rho: gold-gold 0.588 gold-ann 0.549 diff -0.038 [-0.175, 0.084]
+    polshare: gold-gold 0.612 gold-ann 0.508 diff -0.103 [-0.134, -0.071]
+ [G_vs_N] top10=9 rho=0.725 polshare=0.499->0.526 ci=[-0.005, 0.052] changed=9(pol 3) big=1(pol 1)
+
+## hatexplain n=13354 d=109 pol=9 declared=32 null_changed=[0.0, 0]
+ [N] top10=7 rho=0.761 polshare=0.312->0.300 ci=[-0.028, 0.009] changed=9(pol 1) big=5(pol 1)
+    top10: gold-gold 7.740 gold-ann 6.150 diff -1.590 [-3.0, 0.025]
+    rho: gold-gold 0.724 gold-ann 0.647 diff -0.077 [-0.168, 0.024]
+    polshare: gold-gold 0.300 gold-ann 0.291 diff -0.010 [-0.026, 0.01]
+ [G] top10=6 rho=0.710 polshare=0.312->0.259 ci=[-0.064, -0.029] changed=14(pol 1) big=5(pol 0)
+    top10: gold-gold 7.740 gold-ann 5.865 diff -1.875 [-3.0, 0.0]
+    rho: gold-gold 0.724 gold-ann 0.609 diff -0.115 [-0.227, 0.002]
+    polshare: gold-gold 0.300 gold-ann 0.253 diff -0.048 [-0.065, -0.026]
+ [G_vs_N] top10=9 rho=0.840 polshare=0.300->0.259 ci=[-0.053, -0.026] changed=9(pol 3) big=6(pol 3)
+
+## youtube n=1258 d=58 pol=6 declared=18 null_changed=[0.5, 2]
+ [LF] top10=8 rho=0.637 polshare=0.537->0.633 ci=[0.055, 0.13] changed=5(pol 2) big=4(pol 2)
+    top10: gold-gold 8.090 gold-ann 8.245 diff 0.155 [-2.0, 2.0]
+    rho: gold-gold 0.673 gold-ann 0.591 diff -0.082 [-0.216, 0.052]
+    polshare: gold-gold 0.532 gold-ann 0.619 diff 0.087 [0.038, 0.129]
+
+## sms n=1844 d=129 pol=47 declared=49 null_changed=[0.65, 2]
+ [LF] top10=8 rho=0.820 polshare=0.664->0.691 ci=[0.001, 0.068] changed=6(pol 4) big=2(pol 2)
+    top10: gold-gold 7.000 gold-ann 6.745 diff -0.255 [-2.0, 2.0]
+    rho: gold-gold 0.662 gold-ann 0.690 diff 0.028 [-0.062, 0.12]
+    polshare: gold-gold 0.657 gold-ann 0.689 diff 0.031 [-0.007, 0.064]

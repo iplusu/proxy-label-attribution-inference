@@ -1,6 +1,6 @@
-# Follow-up analyses (added in v1.0.1, v1.0.2, and v1.0.3)
+# Follow-up analyses (added in v1.0.1, v1.0.2, and v1.0.3; section 7 added after v1.0.3)
 
-Sections 1-4 use the pilot code and frozen labels in `external/pilot/`. Section 5 uses public WRENCH tasks, and section 6 uses two public hate-speech datasets. No sealed file changed.
+Sections 1-4 use the pilot code and frozen labels in `external/pilot/`. Section 5 uses public WRENCH tasks, section 6 uses two public hate-speech datasets, and section 7 reuses the data of sections 5 and 6. No sealed file changed.
 
 | Path | Contents |
 |---|---|
@@ -8,6 +8,7 @@ Sections 1-4 use the pilot code and frozen labels in `external/pilot/`. Section 
 | `g1_rerun/` | Prespecified rerun of the logistic pilot with feature-specific weights: frozen rules, code, raw rows, and summary. |
 | `wrench_lf_check/` | Added in v1.0.2. Prespecified check of attribution sign reversals under labeling functions written by others: frozen rules, code, and results. |
 | `guideline_check/` | Added in v1.0.3. Prespecified check of attribution sign reversals when an LLM follows a published annotation checklist: frozen rules, code, labels, results, and a post hoc calculation. |
+| `magnitude_check/` | Added after v1.0.3. Exploratory, post hoc comparison of attribution magnitudes and ranks on the fits of sections 5 and 6. |
 | `make_workdir.py` | Combines `external/pilot/` and `pilot_overlay/` into a runnable pilot directory. |
 
 ## 1. Prespecified rerun with feature-specific weights (`g1_rerun/`)
@@ -117,3 +118,35 @@ OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 python -B replay.py                    
 OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 python -B posthoc/threshold_check.py     # about 7 min
 ```
 `fetch_data.py` needs `pdftotext` (Poppler; the frozen text came from version 26.01.0). `replay.py` repeats the analysis from the frozen labels. It reproduced `out/summary.json` byte for byte with 8 threads; with 1 thread it agreed within the tolerance set in the script. Repeating the labeling itself needs a server with the same model at the address in `g2_guideline.py`.
+
+## 7. Magnitudes and ranks (`magnitude_check/`)
+**Content note.** `out/out_davidson.json` and `out/out_hatexplain.json` contain slurs.
+
+- **Status: exploratory and post hoc.** This analysis was run on 2026-12-29, after the results of sections 5 and 6 were known. The metrics and an interpretation rule were written in `PLAN.md` (in Korean) before the computation. The author named there is an AI agent working under the PI's direction. This is an internal record without an external time stamp. No new labels were collected.
+- **Question.** Where word attributions keep their signs, do their magnitudes and ranks change with the label source?
+- **Measures.** The share of total absolute attribution carried by the words named in the labeling functions (or by the slur targets of the checklist), and the overlap of the ten words with the largest absolute attribution. The overlap is compared with gold-against-gold overlap over 200 random half splits.
+
+| dataset | labels | share of named words, gold -> annotator | top-ten overlap on half splits, gold-gold / gold-annotator | difference (2.5-97.5 percentiles) |
+|---|---|---|---|---|
+| IMDb | labeling functions | 0.423 -> 0.780 | 8.49 / 5.09 | -3.40 (-5.00, -2.00) |
+| Yelp | labeling functions | 0.464 -> 0.795 | 8.71 / 5.95 | -2.77 (-4.03, -1.00) |
+| Davidson | LLM, checklist | 0.629 -> 0.526 | 8.51 / 7.77 | -0.74 (-2.00, 1.00) |
+| Davidson | LLM, neutral prompt | 0.629 -> 0.499 | 8.51 / 7.47 | -1.04 (-2.03, 1.00) |
+| HateXplain | LLM, checklist | 0.312 -> 0.259 | 7.74 / 5.87 | -1.88 (-3.00, 0.00) |
+| HateXplain | LLM, neutral prompt | 0.312 -> 0.300 | 7.74 / 6.15 | -1.59 (-3.00, 0.03) |
+| YouTube (secondary) | labeling functions | 0.537 -> 0.633 | 8.09 / 8.25 | 0.16 (-2.00, 2.00) |
+| SMS (secondary) | labeling functions | 0.664 -> 0.691 | 7.00 / 6.75 | -0.26 (-2.00, 2.00) |
+
+- **Interpretation rule in `PLAN.md`: not met.** A general claim that ranks change required a mean loss of at least two top-ten words, with an interval excluding zero, on at least three of four datasets (IMDb, Yelp, and Davidson and HateXplain under the checklist). Two met it: IMDb and Yelp.
+- **Reading.** The labeling functions vote on these keywords, so a larger keyword share is expected in direction. The table gives its size on tasks where no sign reversed. The shares depend on the word set of each task. `out/RESULT.txt` lists the remaining planned measures.
+- **Terms.** `out/out_davidson.json` and `out/out_hatexplain.json` contain words selected from HurtLex and are provided under CC BY-NC-SA 4.0 (see `guideline_check/THIRD_PARTY.md`).
+
+After running both `fetch_wrench.py` and `fetch_data.py` (from the repository root, about 7 min per run with six tasks in parallel on 32 cores):
+
+```
+cd followup/magnitude_check && mkdir -p /tmp/mag
+for t in imdb yelp youtube sms davidson hatexplain; do
+  OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=4 python -B mag.py ../wrench_lf_check ../guideline_check $t /tmp/mag
+done
+python -B show.py        # prints the stored results
+```
