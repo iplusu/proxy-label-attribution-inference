@@ -1,0 +1,139 @@
+{
+ "alpha": 0.025,
+ "displays": 4,
+ "noncentral_t": {
+  "study1_n50_dz_for_80pct": 0.448,
+  "study2_n80_dz0.40_alpha0.05": 0.942
+ },
+ "reps": 40000,
+ "rows": [
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.3,
+   "mean_dz": 0.387,
+   "power": 0.6558,
+   "scenario": "low"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.3,
+   "mean_dz": 0.407,
+   "power": 0.708,
+   "scenario": "mid"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.3,
+   "mean_dz": 0.427,
+   "power": 0.7591,
+   "scenario": "high"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.35,
+   "mean_dz": 0.451,
+   "power": 0.8042,
+   "scenario": "low"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.35,
+   "mean_dz": 0.476,
+   "power": 0.8538,
+   "scenario": "mid"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.35,
+   "mean_dz": 0.5,
+   "power": 0.892,
+   "scenario": "high"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.4,
+   "mean_dz": 0.517,
+   "power": 0.905,
+   "scenario": "low"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.4,
+   "mean_dz": 0.543,
+   "power": 0.9348,
+   "scenario": "mid"
+  },
+  {
+   "completed": 50,
+   "effect_trial_sd": 0.4,
+   "mean_dz": 0.571,
+   "power": 0.9599,
+   "scenario": "high"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.3,
+   "mean_dz": 0.387,
+   "power": 0.7051,
+   "scenario": "low"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.3,
+   "mean_dz": 0.406,
+   "power": 0.7589,
+   "scenario": "mid"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.3,
+   "mean_dz": 0.428,
+   "power": 0.8086,
+   "scenario": "high"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.35,
+   "mean_dz": 0.451,
+   "power": 0.8452,
+   "scenario": "low"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.35,
+   "mean_dz": 0.475,
+   "power": 0.8906,
+   "scenario": "mid"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.35,
+   "mean_dz": 0.498,
+   "power": 0.921,
+   "scenario": "high"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.4,
+   "mean_dz": 0.516,
+   "power": 0.9324,
+   "scenario": "low"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.4,
+   "mean_dz": 0.542,
+   "power": 0.9582,
+   "scenario": "mid"
+  },
+  {
+   "completed": 55,
+   "effect_trial_sd": 0.4,
+   "mean_dz": 0.57,
+   "power": 0.9751,
+   "scenario": "high"
+  }
+ ],
+ "seed": 20270101,
+ "trials_per_display": 3
+}
